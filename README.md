@@ -43,7 +43,7 @@ Remove the legacy user hooks and copied reporter:
 
 Use exactly one reporter and one registration method for it. Mistral's built-in reporter identifies the agent as `vibe`; this plugin uses `mistral-vibe`. If both run, their reports can replace each other's pane state. Native and legacy registrations of this plugin duplicate the same reports. **Disabling a plugin does not remove its legacy user hooks.**
 
-`HERDR_REPORT=0` is honored by Mistral's built-in reporter, but not by this plugin's native or legacy registrations. Setting it therefore does not silence this plugin or prevent duplicate reports.
+`HERDR_REPORT=0` is honored by Mistral's built-in reporter, but not by this plugin's native or legacy registrations. It can suppress built-in reports for one run, but it does not silence this plugin, remove registrations, or deduplicate this plugin's own native and legacy hooks. Use the migration steps below rather than treating the variable as a complete migration.
 
 Use Vibe's local `/plugins` and `/hooks` commands to inspect the result; neither sends a message to the model. Restart Vibe after changing configuration because hooks bind when a session starts. Project or administered config layers can override user config, so verify the running session rather than relying only on the file contents.
 
@@ -112,10 +112,11 @@ Guillaume Andre \<mail@guillaumea.fr\>
 
 ## Contributing
 
-Issues and pull requests welcome. Run the installer regression tests with:
+Issues and pull requests welcome. Run the regression tests with:
 
 ```bash
 tests/install-warnings.sh
+tests/report-env-scope.sh
 ```
 
 ## License
