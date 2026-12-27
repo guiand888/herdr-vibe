@@ -49,6 +49,7 @@ herdr pane get "$HERDR_PANE_ID"
 
 Known limitations:
 
+- Reports are fire-and-forget: if a Herdr call exceeds the reporter's eight-second timeout, the reporter stops waiting without a diagnostic and the hook still exits 0; delivery is not confirmed. This reporter timeout is shorter than the hooks' ten-second timeout, and a later hook can still deliver a newer state.
 - Vibe exposes no turn-start hook, so `working` is reported from the first tool call of a turn onward. While the model generates text without calling tools, the panel keeps the previous state; a turn with no tool calls shows no `working` at all.
 - Tool-approval prompts are not reported as `blocked`; Vibe has no permission-prompt hook, so only questions (`ask_user_question`) do.
 - The agent appears in the panel only after the first report, which is the first tool call or the end of the first turn — not at process start.
